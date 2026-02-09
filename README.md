@@ -1,71 +1,48 @@
-# Task-Tracker-Spring-Boot
-Task Tracker CLI
+# Task-Tracker-CLI
 
-A simple command-line task tracker used to manage what you need to do, what you’re working on, and what you’ve completed.
-This project is built to practice working with the filesystem, handling user input, and building a CLI application without external libraries.
+A simple command-line task tracker used to manage and organize your daily tasks.  
+This project allows you to add, update, delete, and track the progress of tasks directly from the terminal while storing data in a local JSON file.
 
-⸻
+---
 
-Features
-	•	Add tasks
-	•	Update tasks
-	•	Delete tasks
-	•	Mark tasks as todo, in-progress, or done
-	•	List all tasks
-	•	List tasks by status
-	•	Stores tasks in a local JSON file
-	•	Runs entirely from the command line
-	•	No external libraries required
+## Description
 
-⸻
+Task Tracker CLI is a lightweight command-line application that helps you keep track of what you need to do, what you're currently working on, and what you've completed.  
+It is designed as a practice project to strengthen skills in file handling, command-line interfaces, and basic application structure without using external libraries.
 
-Requirements
-	•	Any programming language (Python, JavaScript, etc.)
-	•	Must run from the command line
-	•	Uses positional CLI arguments
-	•	Stores tasks in a JSON file in the current directory
-	•	Creates the JSON file if it does not exist
-	•	Uses only native filesystem modules
-	•	Handles errors gracefully
+The application accepts commands through positional arguments and stores all tasks in a JSON file in the current directory.
 
-⸻
+---
 
-Usage
+## Features
 
-Add a task
+- Add tasks  
+- Update tasks  
+- Delete tasks  
+- Mark tasks as **todo**, **in-progress**, or **done**  
+- List all tasks  
+- List tasks by status:
+  - done  
+  - todo  
+  - in-progress  
+- Automatically creates a JSON file if it does not exist  
+- Uses only native filesystem modules  
+- Handles errors and edge cases gracefully  
 
-task-cli add "Buy groceries"
+---
 
-Update a task
+## Task Properties
 
-task-cli update 1 "Buy groceries and cook dinner"
+Each task contains the following properties:
 
-Delete a task
+- **id** — unique identifier  
+- **description** — short task description  
+- **status** — todo | in-progress | done  
+- **createdAt** — date/time created  
+- **updatedAt** — last updated date/time  
 
-task-cli delete 1
-
-Mark task status
-
-task-cli mark-in-progress 1
-task-cli mark-done 1
-
-List tasks
-
-task-cli list
-
-List by status
-
-task-cli list done
-task-cli list todo
-task-cli list in-progress
-
-
-⸻
-
-Task Structure
-
-Each task is stored in a JSON file with the following properties:
-
+Example JSON entry:
+```json
 {
   "id": 1,
   "description": "Buy groceries",
@@ -73,44 +50,3 @@ Each task is stored in a JSON file with the following properties:
   "createdAt": "2026-01-01T12:00:00",
   "updatedAt": "2026-01-01T12:00:00"
 }
-
-Property	Description
-id	Unique task ID
-description	Task description
-status	todo / in-progress / done
-createdAt	Created timestamp
-updatedAt	Last updated timestamp
-
-
-⸻
-
-Project Setup
-
-git clone https://github.com/your-username/task-tracker-cli.git
-cd task-tracker-cli
-
-Run with your language runtime:
-
-node task-cli.js
-
-or
-
-python task_cli.py
-
-
-⸻
-
-Goal
-
-This project is meant to practice:
-	•	CLI development
-	•	File handling
-	•	JSON storage
-	•	Error handling
-	•	Clean code structure
-
-⸻
-
-License
-
-MIT
